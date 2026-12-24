@@ -28,7 +28,7 @@ function db(): PDO {
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);
     $mysql = is_mysql();
-    $schemaVersion = 3;
+    $schemaVersion = 4;
     $marker = TRUCO_DATA_DIR . '/.schema-' . substr(md5($C['dsn']), 0, 12);
     $ready = $mysql
         ? (is_file($marker) && (int)@file_get_contents($marker) >= $schemaVersion)
@@ -111,6 +111,14 @@ function db(): PDO {
             $pdo->exec('CREATE INDEX IF NOT EXISTS idx_challenge_to ON truco_challenges(to_id, status)');
             $pdo->exec('CREATE INDEX IF NOT EXISTS idx_challenge_from ON truco_challenges(from_id, status)');
         }
+
+        // Mesas por equipos (2v2 / 3v3): los asientos van en JSON porque son 4 o 6.
+        $pdo->exec($mysql
+            ? "CREATE TABLE IF NOT EXISTS truco_mesas (code VARCHAR(8) PRIMARY KEY, n INT NOT NULL, state MEDIUMTEXT NOT NULL,
+                 seats MEDIUMTEXT NOT NULL, version INT NOT NULL DEFAULT 0, updated INT NOT NULL, created INT NOT NULL, INDEX(updated)
+               ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+            : "CREATE TABLE IF NOT EXISTS truco_mesas (code TEXT PRIMARY KEY, n INTEGER NOT NULL, state TEXT NOT NULL,
+                 seats TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 0, updated INTEGER NOT NULL, created INTEGER NOT NULL)");
 
         // Migraciones de columnas para bases creadas por versiones anteriores.
         $addColumn = function (string $table, string $col, string $def) use ($pdo): void {

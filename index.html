@@ -340,6 +340,76 @@ details{padding:4px 12px;font-size:12px}
 .card.rayo{outline:2px solid rgba(120,200,255,.8);outline-offset:3px}
 .bubble.gold{border-color:#ffd76a!important;box-shadow:0 0 18px rgba(255,215,106,.8)}
 .table.fuego::after{background:radial-gradient(circle at 50% 55%,rgba(255,120,40,.75),rgba(255,120,40,0) 68%)!important}
+
+/* ---------- mesa por equipos (2v2 / 3v3) ---------- */
+#mesa{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,var(--felt),var(--felt2) 75%);padding:env(safe-area-inset-top) 8px calc(env(safe-area-inset-bottom) + 6px);
+  --mw:min(10.5vw,44px,6svh)}
+#mesa[hidden]{display:none}
+.mbar{display:flex;align-items:center;gap:8px;padding:6px 2px}
+.mscore{flex:1;display:flex;gap:6px}
+.mscore .ms{flex:1;background:rgba(0,0,0,.28);border-radius:12px;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;border:2px solid transparent}
+.mscore .ms b{font-size:22px;font-family:"Alfa Slab One",Georgia,serif}
+.mscore .ms.us{border-color:rgba(120,210,255,.55)}.mscore .ms.them{border-color:rgba(255,140,120,.5)}
+.mscore .ms small{font-size:11px;opacity:.8;display:block}
+.mbar .btn2{padding:6px 10px;font-size:13px}
+.mtable{flex:1;display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:auto 1fr auto;
+  grid-template-areas:"l2 t r2" "l1 c r1" "l1 me r1";gap:4px;min-height:0}
+.mseat{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+.mseat.p-t{grid-area:t}.mseat.p-r1{grid-area:r1}.mseat.p-r2{grid-area:r2}.mseat.p-l1{grid-area:l1}.mseat.p-l2{grid-area:l2}.mseat.p-me{grid-area:me}
+.mtag{font-size:12px;font-weight:900;background:rgba(0,0,0,.35);border-radius:999px;padding:3px 9px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  border:2px solid rgba(255,140,120,.6);transition:box-shadow .3s}
+.mtag.us{border-color:rgba(120,210,255,.75)}
+.mtag .mn{background:var(--gold);color:#2a170b;border-radius:6px;padding:0 4px;margin-left:4px;font-size:10px}
+.mseat.turn .mtag{box-shadow:0 0 0 3px var(--gold),0 0 14px rgba(255,215,106,.9)}
+.mtag .off{opacity:.65;font-weight:700}
+.mbacks{display:flex;height:calc(var(--mw)*.9)}
+.mbacks .back{width:calc(var(--mw)*.6);box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.mbacks .back+.back{margin-left:calc(var(--mw)*-.32)}
+.mplayed{display:flex;gap:3px;min-height:calc(var(--mw)*1.5)}
+.mplayed .card{width:var(--mw);border-radius:6px}
+.mplayed .card .c{font-size:calc(var(--mw)*.24)}
+.mplayed .card .fig{display:none}
+.mplayed .card.lost{filter:brightness(.55) saturate(.6)}
+.mplayed .card.won{box-shadow:0 0 0 2px var(--gold),0 0 10px rgba(255,215,106,.8)}
+.mplayed .card.nw{animation:mdrop .45s var(--spring)}
+@keyframes mdrop{from{opacity:0;transform:translateY(-30px) scale(1.3) rotate(-8deg)}}
+.mseat .bubble{top:-6px;transform:translate(-50%,-100%) scale(.4)}
+.mseat .bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1);transition:transform .35s var(--spring),opacity .2s}
+.mseat .bubble::after{bottom:-9px;border-left:0;border-top:0}
+.mseat .bubble{font-size:15px;padding:5px 11px}
+.mcenter{grid-area:c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.mdots{display:flex;gap:6px}
+.mdots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35)}
+.mdots i.us{background:#5cc8ff}.mdots i.them{background:#ff7a66}.mdots i.p{background:#cfc6b0}
+.mstatus{font-size:15px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.6);min-height:20px}
+.mchips{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.mchips span{background:rgba(0,0,0,.35);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
+.mbottom{display:flex;flex-direction:column;align-items:center;gap:6px}
+.mbottom .actions{min-height:0}
+.mhand{display:flex;justify-content:center;gap:6px;min-height:calc(var(--cw)*1.5)}
+.mhand .cardbtn{transition:transform .25s var(--spring)}
+.mhand .cardbtn:not(:disabled){animation:mglow 1.6s ease-in-out infinite}
+@keyframes mglow{50%{filter:drop-shadow(0 0 8px rgba(255,215,106,.85))}}
+.mhand .card .c{font-size:calc(var(--cw)*.2)}
+.msigns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.msigns[hidden]{display:none}
+.msigns button{font-size:13px}
+.lobbycols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;text-align:left}
+.lobbycols h3{margin:0 0 6px;font-size:15px}
+.lobbycols .us h3{color:#1e6f9f}.lobbycols .them h3{color:#a33b2a}
+.lseat{border:2px solid #d8c9a3;border-radius:10px;padding:6px 8px;margin-bottom:6px;background:#fffdf7;font-size:14px;font-weight:800;display:flex;flex-direction:column;gap:4px}
+.lseat.mine{border-color:#1f5d3a;background:#e5f2ea}
+.lseat .lb{display:flex;gap:4px;flex-wrap:wrap}
+.lseat .lb button{font-size:12px;padding:3px 7px;border-radius:8px}
+.lseat em{font-weight:600;color:#8a7a5a;font-style:normal}
+.mhands{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.mhands div{font-size:12px;font-weight:800;color:#4a3d2a}
+.mhands .mini{margin:2px 0}
+.mhands .mini .card{width:36px}
+.mhands .mini .card .c{font-size:9px}
+@media (min-height:760px){#mesa{--mw:min(11vw,52px)}}
+
 @media (max-width:420px){.statsgrid{grid-template-columns:repeat(2,1fr)}.menu2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -373,6 +443,21 @@ details{padding:4px 12px;font-size:12px}
   <details><summary>Historial de la partida</summary><ol id="log" reversed></ol></details>
 </div>
 
+<div id="mesa" hidden>
+  <div class="mbar">
+    <div class="mscore"><div class="ms us"><span><small>Nosotros</small></span><b id="msUs">0</b></div><div class="ms them"><span><small>Ellos</small></span><b id="msThem">0</b></div></div>
+    <span class="tag" id="msTarget"></span>
+    <button class="btn2" id="mLeave" type="button">Salir</button>
+  </div>
+  <div class="mtable" id="mtable"></div>
+  <div class="mbottom">
+    <div class="msigns" id="mSigns" hidden></div>
+    <div class="actions" id="mActs"></div>
+    <div class="mhand hand" id="mHand"></div>
+    <div class="hint"><span class="myenv" id="mEnv"></span></div>
+  </div>
+</div>
+<div class="ov" id="mesaOv" hidden><div class="box" id="mesaBox"></div></div>
 <div class="ov" id="start">
   <div class="box">
     <h1 class="disp">Truco</h1>
@@ -403,6 +488,8 @@ details{padding:4px 12px;font-size:12px}
           <input id="nick" maxlength="16" placeholder="Tu apodo" autocomplete="nickname" aria-label="Tu apodo">
           <button class="go alt" id="createBtn" type="button">Crear sala online</button>
           <button class="go alt" id="joinBtn" type="button" hidden>Entrar a la sala</button>
+          <p class="or">o armá una mesa por equipos</p>
+          <div class="menu2"><button class="go alt" id="mesa2Btn" type="button">Mesa 2 vs 2</button><button class="go alt" id="mesa3Btn" type="button">Mesa 3 vs 3</button></div>
         </div>
       </details>
     </div>
@@ -1605,6 +1692,210 @@ try{$('#nick').value=localStorage.getItem('truco-nick')||''}catch(_){}
   c.checked=on;
   c.onchange=()=>{applyLite(c.checked);try{localStorage.setItem(LITE_KEY,c.checked?'1':'0')}catch(_){}};
 })();
+/* ---------- mesa por equipos (2v2 / 3v3) por link ---------- */
+let MS=null; // {room,token,version,seq,view,timer,busy,first}
+const POS={4:{1:'r1',2:'t',3:'l1'},6:{1:'r1',2:'r2',3:'t',4:'l2',5:'l1'}};
+const SIGNS={'ancho-espada':'Ancho de espada (guiño)','ancho-basto':'Ancho de basto (levanto las cejas)','siete-espada':'7 de espada (boca de costado)','siete-oro':'7 de oro (comisura)','tres':'Un tres (muerdo el labio)','envido':'Tengo envido','nada':'No tengo nada'};
+function mtokKey(r){return 'truco-mtok-'+r}
+function mSaveTok(r,t){try{localStorage.setItem(mtokKey(r),t)}catch(_){}}
+function mGetTok(r){try{return localStorage.getItem(mtokKey(r))||''}catch(_){return ''}}
+function mForget(r){try{localStorage.removeItem(mtokKey(r))}catch(_){}}
+function mesaLink(){return location.origin+location.pathname+'?mesa='+MS.room}
+async function mesaCreate(n){
+  try{
+    await ensurePlayer();
+    const j=await post('mcreate',{n,name:nick(),target:pickT===15?15:30,ptoken:getPToken()});
+    if(j.error){toast(j.error);return}
+    mesaOpen(j);
+  }catch(_){toast('No se pudo conectar con el servidor')}
+}
+async function mesaJoin(code,silent,seat){
+  try{
+    await ensurePlayer();
+    const body={room:code,name:nick(),token:mGetTok(code),ptoken:getPToken()};
+    if(seat!=null)body.seat=seat;
+    const j=await post('mjoin',body);
+    if(j.error){toast(j.error);if(j.httpStatus===404){mForget(code);setupStart(null)}return false}
+    mesaOpen(j);return true;
+  }catch(_){toast('No se pudo conectar con el servidor');return false}
+}
+function mesaOpen(j){
+  mSaveTok(j.room,j.token);
+  if(MS&&MS.timer)clearTimeout(MS.timer);
+  MS={room:j.room,token:j.token,version:0,seq:0,view:null,first:true,seen:new Set()};
+  try{history.replaceState(null,'','?mesa='+j.room)}catch(_){}
+  $('#start').hidden=true;$('#mesa').hidden=false;document.body.classList.add('inmesa');
+  mesaApply(j.view);mesaPoll();
+}
+function mesaClose(){
+  if(MS&&MS.timer)clearTimeout(MS.timer);
+  MS=null;$('#mesa').hidden=true;$('#mesaOv').hidden=true;document.body.classList.remove('inmesa');
+  try{history.replaceState(null,'',location.pathname)}catch(_){}
+  setupStart(null);$('#start').hidden=false;
+}
+async function mesaPoll(){
+  if(!MS)return;const me=MS;
+  try{
+    const r=await fetch(API+'?a=mstate&room='+encodeURIComponent(me.room)+'&token='+encodeURIComponent(me.token)+'&since='+me.version,{cache:'no-store'});
+    const j=await r.json();
+    if(MS!==me)return;
+    if(j.error){if(r.status===404){toast(j.error);mForget(me.room);mesaClose();return}}
+    else if(j.view&&!me.busy)mesaApply(j.view);
+    me.fails=0;
+  }catch(_){me.fails=(me.fails||0)+1;if(me.fails===3)toast('Sin conexión, reintentando…')}
+  if(MS===me)me.timer=setTimeout(mesaPoll,document.hidden?4000:900);
+}
+async function mesaPost(a,body){
+  if(!MS||MS.busy)return null;
+  MS.busy=true;const me=MS;
+  try{
+    const j=await post(a,Object.assign({room:me.room,token:me.token},body||{}));
+    if(MS!==me)return null;
+    if(j.view)mesaApply(j.view);
+    if(j.error)toast(j.error);
+    return j;
+  }catch(_){toast('No se pudo enviar. Revisá tu conexión.');return null}
+  finally{me.busy=false}
+}
+const mAct=action=>mesaPost('mact',{action});
+function mName(v,k){return k===0?'Vos':((v.names&&v.names[k])||'Jugador')}
+function mBubble(k,text){
+  const el=document.querySelector('#mesa .mseat[data-k="'+k+'"] .bubble');if(!el)return;
+  el.textContent=text;el.classList.add('show');clearTimeout(el.__t);el.__t=setTimeout(()=>el.classList.remove('show'),2600);
+}
+function mesaApply(v){
+  if(!MS||!v)return;
+  if(v.version<MS.version)return;
+  const prevSeq=MS.seq,first=MS.first;
+  MS.version=v.version;MS.view=v;MS.first=false;
+  if(!v.started){mesaLobby(v);return}
+  if($('#mesaOv').dataset.kind==='lobby')$('#mesaOv').hidden=true;
+  const evs=first?[]:(v.events||[]).filter(e=>e.seq>prevSeq);
+  MS.seq=v.seq;
+  mesaRender(v);
+  for(const e of evs){
+    if(e.type==='say'){mBubble(e.p,e.text);if(e.shake)shake()}
+    else if(e.type==='sign'&&e.p!==0){mBubble(e.p,'😉');toast(mName(v,e.p)+' te hizo una seña: '+(SIGNS[e.id]||e.id))}
+    else if(e.type==='envido'){toast(mName(v,e.p)+' tiene '+e.best+' de envido · '+(e.w===0?'ganamos':'ganan ellos')+' '+e.pts)}
+  }
+  if(v.over)mesaGameOver(v);
+  else if(v.S&&v.S.over)setTimeout(()=>{if(MS&&MS.view===v)mesaSummary(v)},evs.some(e=>e.type==='handover')?1100:0);
+  else if($('#mesaOv').dataset.kind==='hand')$('#mesaOv').hidden=true;
+}
+function mesaRender(v){
+  const S=v.S,N=v.N;$('#mesa .mbottom').style.visibility='';
+  $('#msUs').textContent=v.scores[0];$('#msThem').textContent=v.scores[1];
+  $('#msTarget').textContent='a '+v.target;
+  // asientos
+  let h='';
+  for(let k=0;k<N;k++){
+    const pos=k===0?'me':POS[N][k],info=v.seats[k]||{},team=k%2;
+    const lost=[],won=[];
+    (S.played[k]||[]).forEach((c,b)=>{const r=S.results[b];if(r===undefined)return;if(r!=='p'&&S.bazaWin[b]===k)won.push(b);else if(r!=='p'&&r!==team)lost.push(b)});
+    let played='';
+    (S.played[k]||[]).forEach((c,b)=>{
+      const key=v.handNo+'-'+k+'-'+b,nw=!MS.seen.has(key);MS.seen.add(key);
+      played+=cardHTML(c).replace('class="card','class="card'+(won.includes(b)?' won':'')+(lost.includes(b)?' lost':'')+(nw?' nw':''));
+    });
+    const backs=k===0?'':'<div class="mbacks">'+Array.from({length:S.counts[k]},()=>backHTML()).join('')+'</div>';
+    const tag='<div class="mtag'+(team===0?' us':'')+'">'+esc(mName(v,k))+(info.bot?' 🤖':'')+(info.away?' <span class="off">(se fue, juega un bot)</span>':'')+(v.mano===k?'<span class="mn">MANO</span>':'')+'</div>';
+    h+='<div class="mseat p-'+pos+(S.turn===k&&!S.pending?' turn':'')+'" data-k="'+k+'"><div class="bubble disp"></div>'+(k===0?played&&'<div class="mplayed">'+played+'</div>':tag+backs+'<div class="mplayed">'+played+'</div>')+(k===0?tag:'')+'</div>';
+  }
+  const tb=$('#mtable');
+  // conservar las burbujas visibles al redibujar
+  const bub={};tb.querySelectorAll('.mseat').forEach(s=>{const b=s.querySelector('.bubble');if(b&&b.classList.contains('show'))bub[s.dataset.k]=b.textContent});
+  tb.innerHTML=h+'<div class="mcenter"><div class="mdots">'+[0,1,2].map(b=>{const r=S.results[b];return '<i class="'+(r===undefined?'':r==='p'?'p':r===0?'us':'them')+'"></i>'}).join('')+'</div><div class="mstatus" id="mStatus"></div><div class="mchips" id="mChips"></div></div>';
+  for(const k in bub){const b=tb.querySelector('.mseat[data-k="'+k+'"] .bubble');if(b){b.textContent=bub[k];b.classList.add('show');b.__t=setTimeout(()=>b.classList.remove('show'),1800)}}
+  // estado
+  const o=v.opts||{};
+  let st='';
+  if(S.over)st=S.summary?(S.summary.w===0?'Ganamos la mano':'La ganaron ellos'):'';
+  else if(S.pending){st=S.pending.to===0?(S.pending.type==='truco'?'¡Nos cantaron '+TRUCO_NAMES[S.truco.pendingLevel].toLowerCase()+'!':'¡Nos cantaron envido!'):'Esperando que contesten…'}
+  else st=S.turn===0?'Te toca':'Juega '+mName(v,S.turn);
+  $('#mStatus').textContent=st;
+  let chips='';
+  if(S.truco.level>1)chips+='<span>'+TRUCO_NAMES[S.truco.level]+' querido</span>';
+  if(S.envido.calls.length)chips+='<span>'+S.envido.calls.map(c=>ENV_NAMES[c]).join(' · ')+(S.envido.done?' ✓':'')+'</span>';
+  $('#mChips').innerHTML=chips;
+  // mi mano
+  $('#mHand').innerHTML=S.myHand.map((c,i)=>'<button class="cardbtn" type="button" data-i="'+i+'"'+(o.play?'':' disabled')+'>'+cardHTML(c)+'</button>').join('');
+  $('#mHand').querySelectorAll('.cardbtn').forEach(b=>b.onclick=()=>mAct({type:'play',idx:+b.dataset.i}));
+  $('#mEnv').textContent=S.myOrig?'Tu envido: '+envidoPoints(S.myOrig):'';
+  // botones
+  const btn=(t,a,cls)=>'<button class="act '+cls+'" type="button" data-a=\''+JSON.stringify(a)+'\'>'+t+'</button>';
+  let b='';
+  if(o.respond==='envido'){b+=btn('Quiero',{type:'envidoResp',yes:true},'yes')+btn('No quiero',{type:'envidoResp',yes:false},'no');(o.envido||[]).forEach(k=>b+=btn(ENV_NAMES[k],{type:'envido',k},'env'))}
+  else if(o.respond==='truco'){b+=btn('Quiero',{type:'trucoResp',yes:true},'yes')+btn('No quiero',{type:'trucoResp',yes:false},'no');if(o.raise)b+=btn(TRUCO_NAMES[o.raise],{type:'truco'},'truco');(o.envido||[]).forEach(k=>b+=btn(ENV_NAMES[k],{type:'envido',k},'env'))}
+  else if(o.play){(o.envido||[]).forEach(k=>b+=btn(ENV_NAMES[k],{type:'envido',k},'env'));if(o.truco)b+=btn(TRUCO_NAMES[o.truco],{type:'truco'},'truco')}
+  if(o.mazo)b+=btn('Al mazo',{type:'mazo'},'mazo');
+  if(!S.over&&!v.over)b+='<button class="act mazo" type="button" id="mSignBtn">Seña 😉</button>';
+  $('#mActs').innerHTML=b;
+  $('#mActs').querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=JSON.parse(x.dataset.a);if(a.type==='mazo'&&!confirm('¿Se van al mazo?'))return;mAct(a)});
+  const sb=$('#mSignBtn');if(sb)sb.onclick=()=>{$('#mSigns').hidden=!$('#mSigns').hidden};
+}
+function mesaSigns(){
+  $('#mSigns').innerHTML=Object.entries(SIGNS).map(([id,t])=>'<button class="btn2" type="button" data-s="'+id+'">'+esc(t.split(' (')[0])+'</button>').join('');
+  $('#mSigns').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#mSigns').hidden=true;mAct({type:'sign',id:b.dataset.s}).then(j=>{if(j&&!j.error)toast('Seña enviada a tu compañero')})});
+}
+function mesaLobby(v){
+  const ov=$('#mesaOv');ov.dataset.kind='lobby';ov.hidden=false;
+  $('#mesa .mbottom').style.visibility='hidden';
+  const link=location.origin+location.pathname+'?mesa='+v.room;
+  const txt='¡Sumate a mi mesa de truco '+(v.N/2)+' contra '+(v.N/2)+'! '+link;
+  const col=team=>v.lobby.map((s,i)=>({s,i})).filter(x=>x.s.team===team).map(({s,i})=>{
+    const mine=v.mySeat===i;let btns='';
+    if(v.host&&i!==0){if(s.empty)btns+='<button class="btn2" data-bot="'+i+'">Poner bot</button>';else if(s.bot)btns+='<button class="btn2" data-bot="'+i+'">Sacar bot</button>';else btns+='<button class="btn2" data-kick="'+i+'">Sacar</button>'}
+    if(!mine&&(s.empty||s.bot)&&v.mySeat!=null&&!v.host)btns+='<button class="btn2" data-sit="'+i+'">Sentarme acá</button>';
+    return '<div class="lseat'+(mine?' mine':'')+'">'+(s.empty?'<em>Lugar libre</em>':esc(s.name)+(s.bot?' 🤖':'')+(mine?' (vos)':'')+(!s.bot&&!s.empty&&!s.online?' <em>· desconectado</em>':''))+(btns?'<div class="lb">'+btns+'</div>':'')+'</div>';
+  }).join('');
+  let h='<h2>Mesa '+(v.N/2)+' contra '+(v.N/2)+'</h2><p>Código <b>'+esc(v.room)+'</b> · a '+v.target+' puntos</p>'+
+    '<div class="linkrow"><input id="mLnk" readonly value="'+esc(link)+'"><button class="btn2" id="mCpy" type="button">Copiar</button></div>'+
+    '<a class="go wa" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Invitar por WhatsApp</a>'+
+    '<div class="lobbycols"><div class="us"><h3>Equipo 1</h3>'+col(0)+'</div><div class="them"><h3>Equipo 2</h3>'+col(1)+'</div></div>';
+  h+=v.host?'<button class="go" id="mStart" type="button">Empezar</button><p>Los lugares libres los juega un bot.</p>':'<p class="dots">Esperando que el que armó la mesa empiece</p>';
+  h+='<button class="btn2" id="mLeave2" type="button">Salir</button>';
+  if($('#mesaBox').__html!==h){$('#mesaBox').innerHTML=h;$('#mesaBox').__html=h;
+    $('#mCpy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Link copiado')}catch(_){$('#mLnk').select()}};
+    $('#mesaBox').querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>mesaPost('mbot',{seat:+b.dataset.bot}));
+    $('#mesaBox').querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>mesaPost('mbot',{seat:+b.dataset.kick,kick:true}));
+    $('#mesaBox').querySelectorAll('[data-sit]').forEach(b=>b.onclick=()=>mesaPost('msit',{seat:+b.dataset.sit}));
+    const s=$('#mStart');if(s)s.onclick=()=>mesaPost('mstart').then(j=>{if(j&&!j.error)track('mesa_start')});
+    $('#mLeave2').onclick=async()=>{const r=MS.room;await mesaPost('mleave');mForget(r);mesaClose()};
+  }
+}
+function mWhy(sm,v){
+  const w=sm.why||{};
+  if(w.k==='nq')return 'No quisieron el '+TRUCO_NAMES[w.lvl].toLowerCase();
+  if(w.k==='mazo')return (w.p%2===0?'Nos fuimos':'Se fueron')+' al mazo';
+  return sm.w===0?'Ganamos las bazas':'Ganaron las bazas';
+}
+function mHands(v){
+  if(!v.S.origs)return '';
+  return '<div class="mhands">'+v.S.origs.map((h,k)=>'<div>'+esc(mName(v,k))+(k%2===0?' · nosotros':' · ellos')+'<div class="mini">'+h.map(c=>cardHTML(c)).join('')+'</div></div>').join('')+'</div>';
+}
+function mesaSummary(v){
+  const S=v.S,sm=S.summary;if(!sm)return;
+  const ov=$('#mesaOv');
+  const h='<h2>'+(sm.w===0?'¡Ganamos '+sm.pts+'!':'Ganaron ellos '+sm.pts)+'</h2><p>'+esc(mWhy(sm,v))+' · Nosotros '+v.scores[0]+' · Ellos '+v.scores[1]+'</p>'+mHands(v)+
+    (v.opts&&v.opts.next?'<button class="go" id="mNext" type="button">Siguiente mano</button>':'<p class="dots">Esperando a los demás</p>');
+  ov.dataset.kind='hand';ov.hidden=false;
+  if($('#mesaBox').__html!==h){$('#mesaBox').innerHTML=h;$('#mesaBox').__html=h;const n=$('#mNext');if(n)n.onclick=()=>mAct({type:'next'})}
+}
+function mesaGameOver(v){
+  const ov=$('#mesaOv');
+  const won=v.winner===0;
+  const h='<h1>'+(won?'¡Ganamos!':'Perdimos')+'</h1><p>Nosotros '+v.scores[0]+' · Ellos '+v.scores[1]+'</p>'+mHands(v)+'<button class="go" id="mBack" type="button">Volver al inicio</button>';
+  if(ov.dataset.kind!=='over'){ov.dataset.kind='over';ov.hidden=false;$('#mesaBox').innerHTML=h;$('#mesaBox').__html=h;$('#mBack').onclick=()=>{mForget(MS.room);mesaClose()};track('mesa_end')}
+}
+$('#mLeave').onclick=()=>{
+  if(!MS)return;
+  if(MS.view&&MS.view.started&&!MS.view.over&&!confirm('Si salís, un bot juega por vos. ¿Salir?'))return;
+  mesaClose();
+};
+mesaSigns();
+$('#mesa2Btn').onclick=()=>mesaCreate(4);
+$('#mesa3Btn').onclick=()=>mesaCreate(6);
+
 /* ---------- app instalable ---------- */
 if('serviceWorker' in navigator&&location.protocol!=='file:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 let installEv=null;
@@ -1616,6 +1907,15 @@ if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))$('#iosHint').hidd
 try{if(!sessionStorage.getItem('truco-visit')){sessionStorage.setItem('truco-visit','1');track('visit')}}catch(_){}
 (function boot(){
   const code=(new URLSearchParams(location.search).get('sala')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const mcode=(new URLSearchParams(location.search).get('mesa')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(mcode){
+    setupStart(mcode);
+    $('#startSub').textContent='Te invitaron a la mesa '+mcode+'. Poné tu apodo y sentate.';
+    $('#joinBtn').textContent='Sentarme en la mesa';$('#mesa2Btn').parentNode.hidden=true;
+    $('#joinBtn').onclick=()=>mesaJoin(mcode,false);
+    if(mGetTok(mcode))mesaJoin(mcode,true);
+    return;
+  }
   setupStart(code||null);
   if(code&&getTok(code))joinRoom(code,true);
 })();

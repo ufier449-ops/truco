@@ -26,6 +26,17 @@ Truco argentino 1v1: contra un bot (todo en el navegador), con un amigo por link
 - La mano siguiente arranca cuando los dos tocan "Siguiente mano" o pasan 12 segundos.
 - Los cosméticos viajan con la sala: cada jugador ve el dorso, las caras y el efecto del rival, además de su gesto de Truco.
 
+## Mesas por equipos (2v2 y 3v3)
+
+- Se arman por link desde "Jugar por link con un amigo" → "Mesa 2 vs 2" o "Mesa 3 vs 3".
+- El que arma la mesa ve los lugares por equipo, puede poner o sacar bots y toca "Empezar". Los lugares libres los juega un bot.
+- Los amigos entran con el link (`?mesa=CODIGO`) y pueden cambiarse de equipo antes de empezar.
+- Reglas por equipo: la baza la gana el equipo de la carta más alta (si la más alta está en los dos equipos, es parda), cualquier compañero puede contestar un canto, el envido lo gana el mejor tanto de la mesa (empate: el más cerca de la mano), irse al mazo es por todo el equipo.
+- Señas: el botón "Seña" le avisa algo solo a tu equipo; el rival no la ve.
+- Si alguien se desconecta más de 35 s, un bot juega por él hasta que vuelva.
+- Código: `lib/equipos.php` (reglas), `lib/bots.php` (bot), `lib/mesas.php` (salas y API `mcreate`, `mjoin`, `mstate`, `msit`, `mbot`, `mstart`, `mact`, `mleave`). Pruebas: `php tests/equipos_test.php`.
+- Las partidas por equipos no suman al ranking semanal.
+
 ## Cuentas, logros y ranking
 
 - Al entrar se crea un **invitado** automáticamente. Si después se registra, la misma fila pasa a cuenta y conserva victorias, racha y cosméticos.

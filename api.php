@@ -324,6 +324,10 @@ $a = $_GET['a'] ?? '';
 $in = json_decode(file_get_contents('php://input') ?: '[]', true) ?: [];
 
 try {
+    if (in_array($a, ['mcreate', 'mjoin', 'mstate', 'msit', 'mbot', 'mstart', 'mact', 'mleave'], true)) {
+        require_once __DIR__ . '/lib/mesas.php';
+        mesa_api($a, $in);
+    }
     if ($a === 'skins') {
         require_once __DIR__ . '/lib/skins.php';
         $preview = false;
@@ -550,6 +554,9 @@ try {
     }
 
     fail('Acción desconocida', 404);
+} catch (TrucoError $e) {
+    rollback();
+    fail($e->getMessage(), 409);
 } catch (PlayerError $e) {
     rollback();
     fail($e->getMessage(), (int)($e->getCode() ?: 400));
