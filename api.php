@@ -324,7 +324,7 @@ $a = $_GET['a'] ?? '';
 $in = json_decode(file_get_contents('php://input') ?: '[]', true) ?: [];
 
 try {
-    if (in_array($a, ['mcreate', 'mjoin', 'mstate', 'msit', 'mbot', 'mstart', 'mact', 'mleave'], true)) {
+    if (in_array($a, ['mcreate', 'mjoin', 'mstate', 'msit', 'mbot', 'mstart', 'mact', 'mleave', 'mfind'], true)) {
         require_once __DIR__ . '/lib/mesas.php';
         mesa_api($a, $in);
     }

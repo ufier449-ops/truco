@@ -28,7 +28,8 @@ Truco argentino 1v1: contra un bot (todo en el navegador), con un amigo por link
 
 ## Mesas por equipos (2v2 y 3v3)
 
-- Se arman por link desde "Jugar por link con un amigo" → "Mesa 2 vs 2" o "Mesa 3 vs 3".
+- "Buscar 2 vs 2" o "Buscar 3 vs 3" en el inicio te sienta en una mesa pública con otros jugadores; arranca sola cuando se llena o a los 30 s, con bots en los lugares que falten.
+- También se arman por link desde "Jugar por link con un amigo" → "Mesa 2 vs 2" o "Mesa 3 vs 3".
 - El que arma la mesa ve los lugares por equipo, puede poner o sacar bots y toca "Empezar". Los lugares libres los juega un bot.
 - Los amigos entran con el link (`?mesa=CODIGO`) y pueden cambiarse de equipo antes de empezar.
 - Reglas por equipo: la baza la gana el equipo de la carta más alta (si la más alta está en los dos equipos, es parda), cualquier compañero puede contestar un canto, el envido lo gana el mejor tanto de la mesa (empate: el más cerca de la mano), irse al mazo es por todo el equipo.

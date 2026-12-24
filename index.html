@@ -461,7 +461,7 @@ details{padding:4px 12px;font-size:12px}
 <div class="ov" id="start">
   <div class="box">
     <h1 class="disp">Truco</h1>
-    <p id="startSub">1v1 sin flor · contra el bot o contra un amigo</p>
+    <p id="startSub">1v1, 2v2 o 3v3 sin flor · contra bots o con amigos</p>
     <div class="acctbar">
       <button class="btn2" id="profileBtn" type="button">Perfil</button>
       <button class="btn2" id="rankBtn" type="button">Ranking</button>
@@ -481,6 +481,10 @@ details{padding:4px 12px;font-size:12px}
         <button class="go alt" id="matchBtn" type="button">Buscar partida</button>
         <button class="go alt" id="friendBtn" type="button">Buscar amigo</button>
       </div>
+      <div class="menu2">
+        <button class="go alt" id="find2Btn" type="button">Buscar 2 vs 2</button>
+        <button class="go alt" id="find3Btn" type="button">Buscar 3 vs 3</button>
+      </div>
       <details class="linkroom" id="linkRoom">
         <summary>Jugar por link con un amigo</summary>
         <div class="online">
@@ -488,7 +492,7 @@ details{padding:4px 12px;font-size:12px}
           <input id="nick" maxlength="16" placeholder="Tu apodo" autocomplete="nickname" aria-label="Tu apodo">
           <button class="go alt" id="createBtn" type="button">Crear sala online</button>
           <button class="go alt" id="joinBtn" type="button" hidden>Entrar a la sala</button>
-          <p class="or">o armá una mesa por equipos</p>
+          <p class="or">o armá una mesa por equipos con tus amigos</p>
           <div class="menu2"><button class="go alt" id="mesa2Btn" type="button">Mesa 2 vs 2</button><button class="go alt" id="mesa3Btn" type="button">Mesa 3 vs 3</button></div>
         </div>
       </details>
@@ -1297,7 +1301,7 @@ function setupStart(code){
   $('#joinBtn').hidden=!code;$('#createBtn').hidden=!!code;
   $('#targetOpts').hidden=!!code;
   $('#linkRoom').open=!!code;
-  $('#startSub').textContent=code?'Te invitaron a la sala '+code+'. Poné tu apodo y entrá.':'1v1 sin flor · contra el bot o contra un amigo';
+  $('#startSub').textContent=code?'Te invitaron a la sala '+code+'. Poné tu apodo y entrá.':'1v1, 2v2 o 3v3 sin flor · contra bots o con amigos';
   $('#goBtn').textContent=code?'Mejor jugar contra el bot':'Jugar contra el bot';
   $('.online .or').textContent=code?'Poné tu apodo y entrá':'o jugá online con un amigo';
   $('#joinBtn').onclick=()=>joinRoom(code,false);
@@ -1852,7 +1856,8 @@ function mesaLobby(v){
     '<div class="linkrow"><input id="mLnk" readonly value="'+esc(link)+'"><button class="btn2" id="mCpy" type="button">Copiar</button></div>'+
     '<a class="go wa" href="https://wa.me/?text='+encodeURIComponent(txt)+'" target="_blank" rel="noopener">Invitar por WhatsApp</a>'+
     '<div class="lobbycols"><div class="us"><h3>Equipo 1</h3>'+col(0)+'</div><div class="them"><h3>Equipo 2</h3>'+col(1)+'</div></div>';
-  h+=v.host?'<button class="go" id="mStart" type="button">Empezar</button><p>Los lugares libres los juega un bot.</p>':'<p class="dots">Esperando que el que armó la mesa empiece</p>';
+  if(v.pub){MS.autoEnd=Date.now()+v.autoIn*1000;h+='<p class="dots" id="mAuto">Buscando jugadores</p><p>Arranca sola cuando se llena o a los 30 segundos. Los lugares que falten los juega un bot.</p>'}
+  else h+=v.host?'<button class="go" id="mStart" type="button">Empezar</button><p>Los lugares libres los juega un bot.</p>':'<p class="dots">Esperando que el que armó la mesa empiece</p>';
   h+='<button class="btn2" id="mLeave2" type="button">Salir</button>';
   if($('#mesaBox').__html!==h){$('#mesaBox').innerHTML=h;$('#mesaBox').__html=h;
     $('#mCpy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Link copiado')}catch(_){$('#mLnk').select()}};
@@ -1863,6 +1868,20 @@ function mesaLobby(v){
     $('#mLeave2').onclick=async()=>{const r=MS.room;await mesaPost('mleave');mForget(r);mesaClose()};
   }
 }
+setInterval(()=>{const el=document.getElementById('mAuto');if(!el||!MS||!MS.autoEnd)return;const s=Math.max(0,Math.ceil((MS.autoEnd-Date.now())/1000));el.textContent='Buscando jugadores · arranca en '+s+' s'},500);
+async function mesaFind(n,btn){
+  if(btn)btn.disabled=true;
+  try{
+    await ensurePlayer();
+    const j=await post('mfind',{n,name:nick(),ptoken:getPToken()});
+    if(j.error){toast(j.error);return}
+    track(n===4?'find_2v2':'find_3v3');
+    mesaOpen(j);
+  }catch(_){toast('No se pudo conectar con el servidor')}
+  finally{if(btn)btn.disabled=false}
+}
+$('#find2Btn').onclick=e=>mesaFind(4,e.currentTarget);
+$('#find3Btn').onclick=e=>mesaFind(6,e.currentTarget);
 function mWhy(sm,v){
   const w=sm.why||{};
   if(w.k==='nq')return 'No quisieron el '+TRUCO_NAMES[w.lvl].toLowerCase();
