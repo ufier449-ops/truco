@@ -1,12 +1,12 @@
 // Service worker: la app abre rápido y sin conexión se puede jugar contra el bot.
 // La página se busca primero en la red (para recibir actualizaciones) y la API nunca se guarda en caché.
-const CACHE = 'truco-v11';
+const CACHE = 'truco-v12';
 const IMG_CACHE = 'truco-img-v1';
 const IMG_MAX = 80; // tope de imágenes de mazos en caché (se van borrando las más viejas)
 const SHELL = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
-  './assets/fondo-mesa.webp', './assets/marcador.webp',
+  './assets/fondo-mesa.webp', './assets/marcador.webp', './assets/mesa-marco.webp', './assets/mesa-pano.webp', './assets/mesa-porotos.webp',
   './js/fx.js'
 ];
 

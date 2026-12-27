@@ -342,9 +342,19 @@ details{padding:4px 12px;font-size:12px}
 .table.fuego::after{background:radial-gradient(circle at 50% 55%,rgba(255,120,40,.75),rgba(255,120,40,0) 68%)!important}
 
 /* ---------- mesa por equipos (2v2 / 3v3) ---------- */
-#mesa{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;overflow:hidden;
-  background:radial-gradient(ellipse at 50% 45%,var(--felt),var(--felt2) 75%);padding:env(safe-area-inset-top) 8px calc(env(safe-area-inset-bottom) + 6px);
+#mesa{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;overflow:hidden;--fb:clamp(16px,5.5vw,34px);
+  background:url(assets/mesa-pano.webp) center/cover no-repeat,radial-gradient(ellipse at 50% 45%,var(--felt),var(--felt2) 75%);
+  padding:calc(max(env(safe-area-inset-top),var(--fb)) + 2px) calc(var(--fb) + 2px) calc(max(env(safe-area-inset-bottom),var(--fb)) + 4px);
   --mw:min(10.5vw,44px,6svh)}
+/* marco de madera: 9-slice, las esquinas no se deforman con ningún tamaño de pantalla */
+#mesa::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;border:var(--fb) solid transparent;
+  border-top-width:max(env(safe-area-inset-top),var(--fb));border-bottom-width:max(env(safe-area-inset-bottom),var(--fb));
+  border-image:url(assets/mesa-marco.webp) 85 80 80 80 stretch;filter:drop-shadow(0 0 10px rgba(0,0,0,.55))}
+#mesa::after{content:"";position:absolute;z-index:0;pointer-events:none;top:0;left:21%;height:calc(var(--fb)*1.55);aspect-ratio:285/182;
+  background:url(assets/mesa-porotos.webp) center/contain no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 50% 52% at 50% 48%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 52% at 50% 48%,#000 70%,transparent 100%)}
+@supports (padding:max(0px)){#mesa::after{top:calc(max(env(safe-area-inset-top),var(--fb)) - var(--fb)*1.02)}}
+#mesa>*{position:relative;z-index:1}
 #mesa[hidden]{display:none}
 .mbar{display:flex;align-items:center;gap:8px;padding:6px 2px}
 .mscore{flex:1;display:flex;gap:6px}
